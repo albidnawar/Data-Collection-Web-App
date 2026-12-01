@@ -25,14 +25,15 @@ Browser  ──>  pran-map app (this project)
                            Postgres + Google Drive
 ```
 
-A password gate (`MAP_PASSWORD`) protects every page and API route here
-except `/login` and `/api/login` — see `src/middleware.ts`.
+There is no password gate — anyone with the URL can view every outlet's
+Pran and competitor execution data. Keep the link itself private if that
+matters to you.
 
 ## Local setup
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in MAIN_APP_URL, PRAN_MAP_API_KEY, MAP_PASSWORD, COOKIE_SECRET
+cp .env.example .env.local   # fill in MAIN_APP_URL and PRAN_MAP_API_KEY
 npm run dev
 ```
 
@@ -52,11 +53,9 @@ cd pran-map
 vercel link        # creates/links a new Vercel project for this folder
 vercel env add MAIN_APP_URL production
 vercel env add PRAN_MAP_API_KEY production
-vercel env add MAP_PASSWORD production
-vercel env add COOKIE_SECRET production
 vercel --prod
 ```
 
-Also set the same four env vars for the `preview`/`development` targets if
+Also set the same two env vars for the `preview`/`development` targets if
 you want preview deployments to work. In the main app's own Vercel project,
 set `PRAN_MAP_API_KEY` to the same value used above.
